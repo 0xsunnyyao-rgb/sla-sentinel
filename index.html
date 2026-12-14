@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLA Sentinel</title><link rel="icon" href="logo.svg">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;background:#0b1020;color:#e8ecf8}
+.card{background:#151c33;border:1px solid #2a3557;border-radius:14px;padding:22px;margin:18px 0}
+code{background:#0b1020;padding:2px 6px;border-radius:6px;word-break:break-all}
+button{background:#6c5cff;color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font-size:15px}
+pre{white-space:pre-wrap;word-break:break-word;background:#0b1020;padding:14px;border-radius:10px}
+a{color:#9db4ff}</style></head><body>
+<img src="logo.svg" width="72" height="72" alt="logo">
+<h1>SLA Sentinel</h1><p>SLA Sentinel attests SaaS uptime claims on-chain: validators fetch the vendor's public status page and reach consensus on SLA_MET, SLA_BREACHED or UNVERIFIABLE, creating a neutral record for SLA credit disputes.</p>
+<div class="card"><h3>Live on-chain verdict (Studio Next, chain 61997)</h3>
+<p>Contract: <code>0x684A6b7dA1e636c3Eb3144784a0322a1043857b8</code></p>
+<button id="btn">Read latest verdict from chain</button>
+<pre id="out">Not loaded yet.</pre></div>
+<div class="card"><h3>How it works</h3><ol><li>Enter a vendor status page URL and SLA claim</li><li>Validators fetch the status page</li><li>Consensus on SLA_MET / SLA_BREACHED / UNVERIFIABLE, stored on-chain</li></ol>
+<p>Source: <a href="https://github.com/0xsunnyyao-rgb/sla-sentinel">https://github.com/0xsunnyyao-rgb/sla-sentinel</a></p></div>
+<script type="module">
+import { createClient } from "https://esm.sh/genlayer-js@2.2.1";
+import { studioDevnet } from "https://esm.sh/genlayer-js@2.2.1/chains";
+const client = createClient({ chain: studioDevnet });
+document.getElementById("btn").onclick = async () => {
+  const out = document.getElementById("out"); out.textContent = "Reading chain...";
+  try {
+    const count = await client.readContract({ address: "0x684A6b7dA1e636c3Eb3144784a0322a1043857b8", functionName: "get_count", args: [] });
+    const rec = await client.readContract({ address: "0x684A6b7dA1e636c3Eb3144784a0322a1043857b8", functionName: "get_attestation", args: [0] });
+    out.textContent = "records on chain: " + count + "\nlatest record:\n" + rec;
+  } catch (e) { out.textContent = "RPC error: " + e.message; }
+};
+</script></body></html>
